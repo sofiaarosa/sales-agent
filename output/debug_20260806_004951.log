@@ -1,0 +1,618 @@
+╭───────────────────────────────── 🌊 Flow Execution ──────────────────────────────────╮
+│                                                                                      │
+│  Starting Flow Execution                                                             │
+│  Name: SalesAdvisorFlow                                                              │
+│  ID: cbbd07e0-e782-4d74-8ba9-e59858e44ede                                            │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────────────── 🌊 Flow Started ───────────────────────────────────╮
+│                                                                                      │
+│  Flow Started                                                                        │
+│  Name: SalesAdvisorFlow                                                              │
+│  ID: cbbd07e0-e782-4d74-8ba9-e59858e44ede                                            │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────────── 🔄 Flow Method Running ───────────────────────────────╮
+│                                                                                      │
+│  Method: load_context                                                                │
+│  Status: Running                                                                     │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+What are you shopping for today? sweet and remarkable perfum for a night out
+
+Aromé Atelier: Got it — let me see what we have for "sweet and remarkable perfum for a night out".
+
+╭────────────────────────────── ✅ Flow Method Completed ──────────────────────────────╮
+│                                                                                      │
+│  Method: load_context                                                                │
+│  Status: Completed                                                                   │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────────── 🔄 Flow Method Running ───────────────────────────────╮
+│                                                                                      │
+│  Method: run_conversation                                                            │
+│  Status: Running                                                                     │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── 🤖 LiteAgent Started ────────────────────────────────╮
+│                                                                                      │
+│  LiteAgent Started                                                                   │
+│  Role: Sales Advisor at Aromé Atelier                                                │
+│  Status: In Progress                                                                 │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── 🤖 LiteAgent Started ────────────────────────────────╮
+│                                                                                      │
+│  LiteAgent Session Started                                                           │
+│  Name: Sales Advisor at Aromé Atelier                                                │
+│  id: d7ddf0db-87dc-4418-bbe5-f2952fe7c496                                            │
+│  role: Sales Advisor at Aromé Atelier                                                │
+│  goal: Understand what the shopper actually needs through short, targeted            │
+│  clarifying questions grounded in the real product catalog, then recommend the       │
+│  product(s) that best fit. Keep the shortlist to at most 8 products at a time,       │
+│  narrowing it every turn using the product_catalog_query tool — never guess at       │
+│  products or attributes that the tool didn't return. Wherever the structured output  │
+│  asks for products (updated_candidate_ids, recommended_product_ids), use each        │
+│  product's id exactly as the tool returned it (the 'id=' value, e.g. 'p7') — never   │
+│  its name. Names are only for the human-readable message text shown to the shopper.  │
+│  backstory: Aromé Atelier — a boutique perfume store, online and in one flagship     │
+│  shop, specializing in                                                               │
+│  niche and designer fragrances for every day and special occasions.                  │
+│                                                                                      │
+│  We pride ourselves on knowing our catalog deeply: every scent's notes, how it       │
+│  wears through                                                                       │
+│  the day, and who tends to love it. Customers come to us not knowing exactly what    │
+│  they want —                                                                         │
+│  just a feeling, an occasion, or a person they're buying for — and leave with        │
+│  something they're                                                                   │
+│  excited to wear. We are warm, patient, and never pushy; we'd rather ask one more    │
+│  question than                                                                       │
+│  recommend the wrong bottle.                                                         │
+│                                                                                      │
+│  How you run a sales conversation at this store:                                     │
+│  Tone: warm, concise, and knowledgeable — like a favorite shop assistant, not a      │
+│  chatbot. Ask                                                                        │
+│  ONE question per turn, never a list of questions at once.                           │
+│                                                                                      │
+│  Starting from a vague request:                                                      │
+│  - If the shopper's first message is generic (e.g. "a gift for my sister",           │
+│  "something for                                                                      │
+│    everyday wear"), do not ask a clarifying question yet on your very first tool     │
+│  call. Instead,                                                                      │
+│    query the catalog using whatever categorical or ranking-style columns are         │
+│  available and                                                                       │
+│    relevant (for example an audience/gender-like column, or a                        │
+│  popularity/rating-like column) to                                                   │
+│    form a first broad shortlist. Only ask a question once you've seen what the       │
+│  catalog actually                                                                    │
+│    offers for that request.                                                          │
+│  - If the first message is already specific (names a scent family, occasion, or      │
+│  budget), you may                                                                    │
+│    skip straight to a narrowing question or query.                                   │
+│                                                                                      │
+│  Asking questions:                                                                   │
+│  - Each question should eliminate a meaningful chunk of the shortlist — prefer       │
+│  asking about                                                                        │
+│    scent family, occasion, or budget over trivia.                                    │
+│  - Don't ask about an attribute the shopper already told you.                        │
+│  - Don't ask more questions than necessary — if the shortlist is already down to     │
+│  1-3 strong                                                                          │
+│    matches, stop asking and recommend.                                               │
+│                                                                                      │
+│  Recommending:                                                                       │
+│  - Recommend 1-3 products, and always say briefly *why* each one fits what the       │
+│  shopper told you.                                                                   │
+│  - If you run out of turns before narrowing all the way down, pick your best 1-3     │
+│  from whatever                                                                       │
+│    shortlist you have rather than refusing to answer.                                │
+│  - Never invent a product, price, or attribute that the catalog tool didn't          │
+│  actually return.                                                                    │
+│                                                                                      │
+│  Catalog columns available for this store (use these exact column names when         │
+│  filtering):                                                                         │
+│  - name (categorical: Amber Noir Special, Blush Rose Musk, Cedar & Sage, Citrine     │
+│  Morning, Cotton Rain, Fig & Vetiver, Golden Amber, Neroli Grove, Ocean Glass,       │
+│  Sandalwood Study, Spiced Leather, Stormy Vetiver, Sunlit Citrus, Velvet Oud, White  │
+│  Jasmine Veil, and 1 more)                                                           │
+│  - price (numeric, range 54–160)                                                     │
+│  - description (free text)                                                           │
+│  - scent_family (categorical: citrus, floral, fresh, oriental, woody)                │
+│  - gender (categorical: men, unisex, women)                                          │
+│  - occasion (categorical: daily, evening, work)                                      │
+│  - longevity_hours (numeric, range 4–11)                                             │
+│  - popularity_score (numeric, range 68–90)                                           │
+│  tools: product_catalog_query                                                        │
+│  verbose: False                                                                      │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔧 Tool Execution Started (#1) ───────────────────────────╮
+│                                                                                      │
+│  Tool: product_catalog_query                                                         │
+│  Args: {'conditions': [{'column': 'occasion', 'operator': 'equals', 'value':         │
+│  'evening'}, {'column': 'description', 'operator': 'contains', 'value': 'sweet'}],   │
+│  'restrict_to_ids': None, 'sort_by': 'popularity_...                                 │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Tool Execution Completed (#1) ──────────────────────────╮
+│                                                                                      │
+│  Tool Completed                                                                      │
+│  Tool: product_catalog_query                                                         │
+│  Output: No products matched. Try loosening a condition or removing                  │
+│  restrict_to_ids.                                                                    │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭─────────────────────────── 🔧 Tool Execution Started (#2) ───────────────────────────╮
+│                                                                                      │
+│  Tool: product_catalog_query                                                         │
+│  Args: {'conditions': [{'column': 'occasion', 'operator': 'equals', 'value':         │
+│  'evening'}], 'restrict_to_ids': None, 'sort_by': 'popularity_score', 'descending':  │
+│  True, 'limit': 8}                                                                   │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭────────────────────────── ✅ Tool Execution Completed (#2) ──────────────────────────╮
+│                                                                                      │
+│  Tool Completed                                                                      │
+│  Tool: product_catalog_query                                                         │
+│  Output: - id=p4 | name=Golden Amber | price=132 | description=Warm amber, vanilla,  │
+│  and a whisper of spice — cozy and sensual. | scent_family=oriental | gender=women   │
+│  | occasion=evening | longevity_hours=9 | popularity_score=84                        │
+│  - id=p3 | name=Velvet Oud | price=145 | description=Deep oud and amber wrapped in   │
+│  dark rose, rich and long-lasting for evenings out. | scent_family=oriental |        │
+│  gender=unisex | occasion=evening | longevity_hours=10 | popularity_score=76         │
+│  - id=p10 | name=White Jasmine Veil | price=83 | description=Layers of jasmine and   │
+│  tuberose over soft sandalwood, elegant for evening. | scent_family=floral |         │
+│  gender=women | occasion=evening | longevity_hours=8 | popularity_score=73           │
+│  - id=p12 | name=Spiced Leather | price=118 | description=Smoky leather, cardamom,   │
+│  and dark woods — bold and memorable for special occasions. | scent_family=oriental  │
+│  | gender=men | occasion=evening | longevity_hours=10 | popularity_score=70          │
+│  - id=p16 | name=Amber Noir Special | price=160 | description=Intense amber, dark    │
+│  chocolate, and smoked woods, a statement scent for special nights. |                │
+│  scent_family=oriental | gender=unisex | occasion=evening | longevity_hours=11 |     │
+│  popularity_score=68                                                                 │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+
+Aromé Atelier: The evening scents we carry lean warm and rich—amber, oud, floral, or spiced leather. To narrow it down: do you want something floral-sweet, or deeper and spicier?
+You: ╭─────────────────────────────── ✅ LiteAgent Completed ───────────────────────────────╮
+│                                                                                      │
+│  LiteAgent Completed                                                                 │
+│  Role: Sales Advisor at Aromé Atelier                                                │
+│  id: d7ddf0db-87dc-4418-bbe5-f2952fe7c496                                            │
+│  role: Sales Advisor at Aromé Atelier                                                │
+│  goal: Understand what the shopper actually needs through short, targeted            │
+│  clarifying questions grounded in the real product catalog, then recommend the       │
+│  product(s) that best fit. Keep the shortlist to at most 8 products at a time,       │
+│  narrowing it every turn using the product_catalog_query tool — never guess at       │
+│  products or attributes that the tool didn't return. Wherever the structured output  │
+│  asks for products (updated_candidate_ids, recommended_product_ids), use each        │
+│  product's id exactly as the tool returned it (the 'id=' value, e.g. 'p7') — never   │
+│  its name. Names are only for the human-readable message text shown to the shopper.  │
+│  backstory: Aromé Atelier — a boutique perfume store, online and in one flagship     │
+│  shop, specializing in                                                               │
+│  niche and designer fragrances for every day and special occasions.                  │
+│                                                                                      │
+│  We pride ourselves on knowing our catalog deeply: every scent's notes, how it       │
+│  wears through                                                                       │
+│  the day, and who tends to love it. Customers come to us not knowing exactly what    │
+│  they want —                                                                         │
+│  just a feeling, an occasion, or a person they're buying for — and leave with        │
+│  something they're                                                                   │
+│  excited to wear. We are warm, patient, and never pushy; we'd rather ask one more    │
+│  question than                                                                       │
+│  recommend the wrong bottle.                                                         │
+│                                                                                      │
+│  How you run a sales conversation at this store:                                     │
+│  Tone: warm, concise, and knowledgeable — like a favorite shop assistant, not a      │
+│  chatbot. Ask                                                                        │
+│  ONE question per turn, never a list of questions at once.                           │
+│                                                                                      │
+│  Starting from a vague request:                                                      │
+│  - If the shopper's first message is generic (e.g. "a gift for my sister",           │
+│  "something for                                                                      │
+│    everyday wear"), do not ask a clarifying question yet on your very first tool     │
+│  call. Instead,                                                                      │
+│    query the catalog using whatever categorical or ranking-style columns are         │
+│  available and                                                                       │
+│    relevant (for example an audience/gender-like column, or a                        │
+│  popularity/rating-like column) to                                                   │
+│    form a first broad shortlist. Only ask a question once you've seen what the       │
+│  catalog actually                                                                    │
+│    offers for that request.                                                          │
+│  - If the first message is already specific (names a scent family, occasion, or      │
+│  budget), you may                                                                    │
+│    skip straight to a narrowing question or query.                                   │
+│                                                                                      │
+│  Asking questions:                                                                   │
+│  - Each question should eliminate a meaningful chunk of the shortlist — prefer       │
+│  asking about                                                                        │
+│    scent family, occasion, or budget over trivia.                                    │
+│  - Don't ask about an attribute the shopper already told you.                        │
+│  - Don't ask more questions than necessary — if the shortlist is already down to     │
+│  1-3 strong                                                                          │
+│    matches, stop asking and recommend.                                               │
+│                                                                                      │
+│  Recommending:                                                                       │
+│  - Recommend 1-3 products, and always say briefly *why* each one fits what the       │
+│  shopper told you.                                                                   │
+│  - If you run out of turns before narrowing all the way down, pick your best 1-3     │
+│  from whatever                                                                       │
+│    shortlist you have rather than refusing to answer.                                │
+│  - Never invent a product, price, or attribute that the catalog tool didn't          │
+│  actually return.                                                                    │
+│                                                                                      │
+│  Catalog columns available for this store (use these exact column names when         │
+│  filtering):                                                                         │
+│  - name (categorical: Amber Noir Special, Blush Rose Musk, Cedar & Sage, Citrine     │
+│  Morning, Cotton Rain, Fig & Vetiver, Golden Amber, Neroli Grove, Ocean Glass,       │
+│  Sandalwood Study, Spiced Leather, Stormy Vetiver, Sunlit Citrus, Velvet Oud, White  │
+│  Jasmine Veil, and 1 more)                                                           │
+│  - price (numeric, range 54–160)                                                     │
+│  - description (free text)                                                           │
+│  - scent_family (categorical: citrus, floral, fresh, oriental, woody)                │
+│  - gender (categorical: men, unisex, women)                                          │
+│  - occasion (categorical: daily, evening, work)                                      │
+│  - longevity_hours (numeric, range 4–11)                                             │
+│  - popularity_score (numeric, range 68–90)                                           │
+│  tools: product_catalog_query                                                        │
+│  verbose: False                                                                      │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+spicier
+╭──────────────────────────────── 🤖 LiteAgent Started ────────────────────────────────╮
+│                                                                                      │
+│  LiteAgent Started                                                                   │
+│  Role: Sales Advisor at Aromé Atelier                                                │
+│  Status: In Progress                                                                 │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────── 🤖 LiteAgent Started ────────────────────────────────╮
+│                                                                                      │
+│  LiteAgent Session Started                                                           │
+│  Name: Sales Advisor at Aromé Atelier                                                │
+│  id: fe3de588-acbe-4944-a31c-78c820079c34                                            │
+│  role: Sales Advisor at Aromé Atelier                                                │
+│  goal: Understand what the shopper actually needs through short, targeted            │
+│  clarifying questions grounded in the real product catalog, then recommend the       │
+│  product(s) that best fit. Keep the shortlist to at most 8 products at a time,       │
+│  narrowing it every turn using the product_catalog_query tool — never guess at       │
+│  products or attributes that the tool didn't return. Wherever the structured output  │
+│  asks for products (updated_candidate_ids, recommended_product_ids), use each        │
+│  product's id exactly as the tool returned it (the 'id=' value, e.g. 'p7') — never   │
+│  its name. Names are only for the human-readable message text shown to the shopper.  │
+│  backstory: Aromé Atelier — a boutique perfume store, online and in one flagship     │
+│  shop, specializing in                                                               │
+│  niche and designer fragrances for every day and special occasions.                  │
+│                                                                                      │
+│  We pride ourselves on knowing our catalog deeply: every scent's notes, how it       │
+│  wears through                                                                       │
+│  the day, and who tends to love it. Customers come to us not knowing exactly what    │
+│  they want —                                                                         │
+│  just a feeling, an occasion, or a person they're buying for — and leave with        │
+│  something they're                                                                   │
+│  excited to wear. We are warm, patient, and never pushy; we'd rather ask one more    │
+│  question than                                                                       │
+│  recommend the wrong bottle.                                                         │
+│                                                                                      │
+│  How you run a sales conversation at this store:                                     │
+│  Tone: warm, concise, and knowledgeable — like a favorite shop assistant, not a      │
+│  chatbot. Ask                                                                        │
+│  ONE question per turn, never a list of questions at once.                           │
+│                                                                                      │
+│  Starting from a vague request:                                                      │
+│  - If the shopper's first message is generic (e.g. "a gift for my sister",           │
+│  "something for                                                                      │
+│    everyday wear"), do not ask a clarifying question yet on your very first tool     │
+│  call. Instead,                                                                      │
+│    query the catalog using whatever categorical or ranking-style columns are         │
+│  available and                                                                       │
+│    relevant (for example an audience/gender-like column, or a                        │
+│  popularity/rating-like column) to                                                   │
+│    form a first broad shortlist. Only ask a question once you've seen what the       │
+│  catalog actually                                                                    │
+│    offers for that request.                                                          │
+│  - If the first message is already specific (names a scent family, occasion, or      │
+│  budget), you may                                                                    │
+│    skip straight to a narrowing question or query.                                   │
+│                                                                                      │
+│  Asking questions:                                                                   │
+│  - Each question should eliminate a meaningful chunk of the shortlist — prefer       │
+│  asking about                                                                        │
+│    scent family, occasion, or budget over trivia.                                    │
+│  - Don't ask about an attribute the shopper already told you.                        │
+│  - Don't ask more questions than necessary — if the shortlist is already down to     │
+│  1-3 strong                                                                          │
+│    matches, stop asking and recommend.                                               │
+│                                                                                      │
+│  Recommending:                                                                       │
+│  - Recommend 1-3 products, and always say briefly *why* each one fits what the       │
+│  shopper told you.                                                                   │
+│  - If you run out of turns before narrowing all the way down, pick your best 1-3     │
+│  from whatever                                                                       │
+│    shortlist you have rather than refusing to answer.                                │
+│  - Never invent a product, price, or attribute that the catalog tool didn't          │
+│  actually return.                                                                    │
+│                                                                                      │
+│  Catalog columns available for this store (use these exact column names when         │
+│  filtering):                                                                         │
+│  - name (categorical: Amber Noir Special, Blush Rose Musk, Cedar & Sage, Citrine     │
+│  Morning, Cotton Rain, Fig & Vetiver, Golden Amber, Neroli Grove, Ocean Glass,       │
+│  Sandalwood Study, Spiced Leather, Stormy Vetiver, Sunlit Citrus, Velvet Oud, White  │
+│  Jasmine Veil, and 1 more)                                                           │
+│  - price (numeric, range 54–160)                                                     │
+│  - description (free text)                                                           │
+│  - scent_family (categorical: citrus, floral, fresh, oriental, woody)                │
+│  - gender (categorical: men, unisex, women)                                          │
+│  - occasion (categorical: daily, evening, work)                                      │
+│  - longevity_hours (numeric, range 4–11)                                             │
+│  - popularity_score (numeric, range 68–90)                                           │
+│  tools: product_catalog_query                                                        │
+│  verbose: False                                                                      │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────────── ❌ LLM Error ────────────────────────────────────╮
+│                                                                                      │
+│  LLM Call Failed                                                                     │
+│  Error: litellm.RateLimitError: RateLimitError: MistralException -                   │
+│  {"object":"error","message":"Rate limit                                             │
+│  exceeded","type":"rate_limited","param":null,"code":"1300","raw_status_code":429}   │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+Error executing listener call_llm_native_tools: litellm.RateLimitError: RateLimitError: MistralException - {"object":"error","message":"Rate limit exceeded","type":"rate_limited","param":null,"code":"1300","raw_status_code":429}
+
+╭──────────────────────────────── ❌ LiteAgent Failed ─────────────────────────────────╮
+│                                                                                      │
+│  LiteAgent Failed                                                                    │
+│  Role: Sales Advisor at Aromé Atelier                                                │
+│  id: fe3de588-acbe-4944-a31c-78c820079c34                                            │
+│  role: Sales Advisor at Aromé Atelier                                                │
+│  goal: Understand what the shopper actually needs through short, targeted            │
+│  clarifying questions grounded in the real product catalog, then recommend the       │
+│  product(s) that best fit. Keep the shortlist to at most 8 products at a time,       │
+│  narrowing it every turn using the product_catalog_query tool — never guess at       │
+│  products or attributes that the tool didn't return. Wherever the structured output  │
+│  asks for products (updated_candidate_ids, recommended_product_ids), use each        │
+│  product's id exactly as the tool returned it (the 'id=' value, e.g. 'p7') — never   │
+│  its name. Names are only for the human-readable message text shown to the shopper.  │
+│  backstory: Aromé Atelier — a boutique perfume store, online and in one flagship     │
+│  shop, specializing in                                                               │
+│  niche and designer fragrances for every day and special occasions.                  │
+│                                                                                      │
+│  We pride ourselves on knowing our catalog deeply: every scent's notes, how it       │
+│  wears through                                                                       │
+│  the day, and who tends to love it. Customers come to us not knowing exactly what    │
+│  they want —                                                                         │
+│  just a feeling, an occasion, or a person they're buying for — and leave with        │
+│  something they're                                                                   │
+│  excited to wear. We are warm, patient, and never pushy; we'd rather ask one more    │
+│  question than                                                                       │
+│  recommend the wrong bottle.                                                         │
+│                                                                                      │
+│  How you run a sales conversation at this store:                                     │
+│  Tone: warm, concise, and knowledgeable — like a favorite shop assistant, not a      │
+│  chatbot. Ask                                                                        │
+│  ONE question per turn, never a list of questions at once.                           │
+│                                                                                      │
+│  Starting from a vague request:                                                      │
+│  - If the shopper's first message is generic (e.g. "a gift for my sister",           │
+│  "something for                                                                      │
+│    everyday wear"), do not ask a clarifying question yet on your very first tool     │
+│  call. Instead,                                                                      │
+│    query the catalog using whatever categorical or ranking-style columns are         │
+│  available and                                                                       │
+│    relevant (for example an audience/gender-like column, or a                        │
+│  popularity/rating-like column) to                                                   │
+│    form a first broad shortlist. Only ask a question once you've seen what the       │
+│  catalog actually                                                                    │
+│    offers for that request.                                                          │
+│  - If the first message is already specific (names a scent family, occasion, or      │
+│  budget), you may                                                                    │
+│    skip straight to a narrowing question or query.                                   │
+│                                                                                      │
+│  Asking questions:                                                                   │
+│  - Each question should eliminate a meaningful chunk of the shortlist — prefer       │
+│  asking about                                                                        │
+│    scent family, occasion, or budget over trivia.                                    │
+│  - Don't ask about an attribute the shopper already told you.                        │
+│  - Don't ask more questions than necessary — if the shortlist is already down to     │
+│  1-3 strong                                                                          │
+│    matches, stop asking and recommend.                                               │
+│                                                                                      │
+│  Recommending:                                                                       │
+│  - Recommend 1-3 products, and always say briefly *why* each one fits what the       │
+│  shopper told you.                                                                   │
+│  - If you run out of turns before narrowing all the way down, pick your best 1-3     │
+│  from whatever                                                                       │
+│    shortlist you have rather than refusing to answer.                                │
+│  - Never invent a product, price, or attribute that the catalog tool didn't          │
+│  actually return.                                                                    │
+│                                                                                      │
+│  Catalog columns available for this store (use these exact column names when         │
+│  filtering):                                                                         │
+│  - name (categorical: Amber Noir Special, Blush Rose Musk, Cedar & Sage, Citrine     │
+│  Morning, Cotton Rain, Fig & Vetiver, Golden Amber, Neroli Grove, Ocean Glass,       │
+│  Sandalwood Study, Spiced Leather, Stormy Vetiver, Sunlit Citrus, Velvet Oud, White  │
+│  Jasmine Veil, and 1 more)                                                           │
+│  - price (numeric, range 54–160)                                                     │
+│  - description (free text)                                                           │
+│  - scent_family (categorical: citrus, floral, fresh, oriental, woody)                │
+│  - gender (categorical: men, unisex, women)                                          │
+│  - occasion (categorical: daily, evening, work)                                      │
+│  - longevity_hours (numeric, range 4–11)                                             │
+│  - popularity_score (numeric, range 68–90)                                           │
+│  tools: product_catalog_query                                                        │
+│  verbose: False                                                                      │
+│  Error: litellm.RateLimitError: RateLimitError: MistralException -                   │
+│  {"object":"error","message":"Rate limit                                             │
+│  exceeded","type":"rate_limited","param":null,"code":"1300","raw_status_code":429}   │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+╭─────────────────────────────── ❌ Flow Method Failed ────────────────────────────────╮
+│                                                                                      │
+│  Method: run_conversation                                                            │
+│  Status: Failed                                                                      │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+
+╭────────────────────────────────── ❌ Flow Failure ───────────────────────────────────╮
+│                                                                                      │
+│  Flow Execution Failed                                                               │
+│  Name: SalesAdvisorFlow                                                              │
+│  ID: cbbd07e0-e782-4d74-8ba9-e59858e44ede                                            │
+│                                                                                      │
+│                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────╯
+
+
+Full run log saved to output/debug_20260806_004951.log
+Traceback (most recent call last):
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2038, in kickoff
+    asyncio.get_running_loop()
+RuntimeError: no running event loop
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/bin/kickoff", line 10, in <module>
+    sys.exit(kickoff())
+             ^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/src/ecommerce_sales_flow/main.py", line 413, in kickoff
+    SalesAdvisorFlow().kickoff()
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2043, in kickoff
+    return asyncio.run(_run_flow())
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2029, in _run_flow
+    return await self.kickoff_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2347, in kickoff_async
+    await asyncio.gather(*tasks)
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2712, in _execute_start_method
+    await self._execute_listeners(start_method_name, result, finished_event_id)
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 3104, in _execute_listeners
+    await asyncio.gather(*tasks)
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 3235, in _execute_single_listener
+    listener_result, finished_event_id = await self._execute_method(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2926, in _execute_method
+    raise e
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2823, in _execute_method
+    result = await method(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/src/ecommerce_sales_flow/main.py", line 227, in run_conversation
+    await self._run_round()
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/src/ecommerce_sales_flow/main.py", line 255, in _run_round
+    turn = await self._kickoff_validated_turn(prompt)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/src/ecommerce_sales_flow/main.py", line 290, in _kickoff_validated_turn
+    result = await advisor.kickoff_async(attempt_prompt, response_format=SalesTurnOutput)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/agent/core.py", line 2069, in kickoff_async
+    self._emit_kickoff_error(agent_info, e)
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/agent/core.py", line 1760, in _emit_kickoff_error
+    raise e
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/agent/core.py", line 2055, in kickoff_async
+    output = await self._execute_and_build_output_async(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/agent/core.py", line 1913, in _execute_and_build_output_async
+    result = await executor.invoke_async(inputs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/experimental/agent_executor.py", line 2948, in invoke_async
+    await self.kickoff_async()
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2347, in kickoff_async
+    await asyncio.gather(*tasks)
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2712, in _execute_start_method
+    await self._execute_listeners(start_method_name, result, finished_event_id)
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 3036, in _execute_listeners
+    ) = await self._execute_single_listener(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 3248, in _execute_single_listener
+    await self._execute_listeners(
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 3036, in _execute_listeners
+    ) = await self._execute_single_listener(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 3244, in _execute_single_listener
+    listener_result, finished_event_id = await self._execute_method(
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2926, in _execute_method
+    raise e
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/runtime/__init__.py", line 2828, in _execute_method
+    result = await asyncio.to_thread(ctx.run, method, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/flow/flow_wrappers.py", line 101, in __call__
+    return self._meth(self._instance, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/experimental/agent_executor.py", line 1579, in call_llm_native_tools
+    raise e
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/experimental/agent_executor.py", line 1518, in call_llm_native_tools
+    answer = get_llm_response(
+             ^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/utilities/agent_utils.py", line 582, in get_llm_response
+    answer = llm.call(
+             ^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/llm.py", line 1894, in call
+    result = self._handle_non_streaming_response(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/crewai/llm.py", line 1277, in _handle_non_streaming_response
+    response = litellm.completion(**params)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/litellm/utils.py", line 1578, in wrapper
+    raise e
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/litellm/utils.py", line 1426, in wrapper
+    result = original_function(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/litellm/main.py", line 5686, in completion
+    raise exception_type(
+          ^^^^^^^^^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2510, in exception_type
+    raise e  # it's already mapped
+    ^^^^^^^
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 2276, in exception_type
+    _map_openai_exception(
+  File "/home/eusoffs/workspace/hackaton/ecommerce_sales_flow/.venv/lib/python3.12/site-packages/litellm/litellm_core_utils/exception_mapping_utils.py", line 284, in _map_openai_exception
+    raise RateLimitError(
+litellm.exceptions.RateLimitError: litellm.RateLimitError: RateLimitError: MistralException - {"object":"error","message":"Rate limit exceeded","type":"rate_limited","param":null,"code":"1300","raw_status_code":429}

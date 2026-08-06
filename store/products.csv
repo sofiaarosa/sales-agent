@@ -1,0 +1,17 @@
+id,name,price,description,scent_family,gender,occasion,longevity_hours,popularity_score
+p1,Citrine Morning,68,"A crisp burst of bergamot and grapefruit over a light musk base, energizing and clean.",citrus,unisex,daily,5,88
+p2,Neroli Grove,74,"Bright orange blossom and neroli with a soft green undertone, fresh and uncomplicated.",citrus,unisex,daily,6,81
+p3,Velvet Oud,145,"Deep oud and amber wrapped in dark rose, rich and long-lasting for evenings out.",oriental,unisex,evening,10,76
+p4,Golden Amber,132,"Warm amber, vanilla, and a whisper of spice — cozy and sensual.",oriental,women,evening,9,84
+p5,Cedar & Sage,89,"Dry cedarwood and sage with a touch of black pepper, grounded and confident.",woody,men,work,8,79
+p6,Sandalwood Study,97,"Creamy sandalwood and soft musk, smooth and understated for the office.",woody,unisex,work,8,85
+p7,Ocean Glass,61,"Sea salt, driftwood, and a cool aquatic accord — like stepping onto a beach at dawn.",fresh,unisex,daily,5,90
+p8,Cotton Rain,58,"Clean linen and light musk, barely-there and office-appropriate.",fresh,unisex,work,4,82
+p9,Wild Peony,71,"Peony and rose with a dewy green stem note, romantic but not heavy.",floral,women,daily,6,77
+p10,White Jasmine Veil,83,"Layers of jasmine and tuberose over soft sandalwood, elegant for evening.",floral,women,evening,8,73
+p11,Fig & Vetiver,79,"Green fig leaf and earthy vetiver, quietly sophisticated and easy to wear daily.",woody,unisex,daily,7,80
+p12,Spiced Leather,118,"Smoky leather, cardamom, and dark woods — bold and memorable for special occasions.",oriental,men,evening,10,70
+p13,Sunlit Citrus,54,"Lemon, mandarin, and a hint of mint, light enough for the gym or the office.",citrus,unisex,work,4,86
+p14,Blush Rose Musk,69,"Soft rose petals over clean musk, a gentle everyday floral that isn't overpowering.",floral,women,daily,6,89
+p15,Stormy Vetiver,92,"Vetiver, rain-soaked stone, and a cool metallic edge — distinctive and fresh.",fresh,men,work,7,74
+p16,Amber Noir Special,160,"Intense amber, dark chocolate, and smoked woods, a statement scent for special nights.",oriental,unisex,evening,11,68
