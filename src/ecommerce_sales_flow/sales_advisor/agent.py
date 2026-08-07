@@ -32,9 +32,13 @@ def build_sales_advisor(
         f"that best fit. Keep the shortlist to at most {candidate_cap} products at a time, "
         "narrowing it every turn using the product_catalog_query tool — never guess at "
         "products or attributes that the tool didn't return. Wherever the structured output "
-        "asks for products (updated_candidate_ids, recommended_product_ids), use each "
-        "product's id exactly as the tool returned it (the 'id=' value, e.g. 'p7') — never "
-        "its name. Names are only for the human-readable message text shown to the shopper."
+        "asks for products (updated_candidate_ids, recommended_product_ids), copy each "
+        "product's id verbatim from that turn's tool output (the 'id=' value on its result "
+        "line) — never its name, and never a shortened, remembered, or invented id. Ids come "
+        "straight from the store's database and their exact shape varies by store (they may "
+        "be short codes or long strings like UUIDs); always read the current one from the "
+        "tool, never assume a format. Names are only for the human-readable message text "
+        "shown to the shopper."
     )
     backstory = (
         f"{store_description.strip()}\n\n"

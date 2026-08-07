@@ -27,16 +27,20 @@ class SalesTurnOutput(BaseModel):
     updated_candidate_ids: list[str] = Field(
         default_factory=list,
         description=(
-            "The shortlist of product IDS (not names!) after this turn's reasoning — exactly "
-            "the 'id=' values returned by the product_catalog_query tool, e.g. 'p7', never a "
-            "product's name. Must be at most the shortlist cap, and a subset of the previous "
-            "shortlist once one exists."
+            "The shortlist of product IDS (not names!) after this turn's reasoning — copied "
+            "verbatim from the 'id=' values returned by the product_catalog_query tool THIS "
+            "turn, never a product's name and never an id you remember or invent. Ids come "
+            "from the store's database and their format is not fixed (may be short codes or "
+            "long strings like UUIDs) — always take the exact current value from the tool "
+            "output, never assume a pattern. Must be at most the shortlist cap, and a subset "
+            "of the previous shortlist once one exists."
         ),
     )
     recommended_product_ids: list[str] = Field(
         default_factory=list,
         description=(
             "Required, non-empty when is_final is true: the product ID(s) (not names!) being "
-            "recommended — exactly the 'id=' values returned by the tool, e.g. 'p7'."
+            "recommended — copied verbatim from the 'id=' values returned by the tool this "
+            "conversation, never an id you remember or invent regardless of its format."
         ),
     )
