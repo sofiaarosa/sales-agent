@@ -182,8 +182,8 @@ class SalesConversationState(BaseModel):
     turn_in_round: int = 0
     max_turns_per_round: int = 4
     candidate_cap: int = 8
-    candidate_product_ids: list[str] = Field(default_factory=list)
-    rejected_product_ids: list[str] = Field(default_factory=list)
+    candidate_product_labels: list[str] = Field(default_factory=list)
+    rejected_product_labels: list[str] = Field(default_factory=list)
     round_summaries: list[str] = Field(default_factory=list)
 
     is_complete: bool = False
@@ -254,12 +254,22 @@ class SalesAdvisorFlow(Flow[SalesConversationState]):
             prompt = self._render_turn_prompt()
             turn = await self._kickoff_validated_turn(prompt)
 
+            previous_candidate_labels = self.state.candidate_product_labels
             self.state.conversation_history.append({"role": "advisor", "content": turn.message})
-            self.state.candidate_product_ids = turn.updated_candidate_ids
+            self.state.candidate_product_labels = turn.updated_candidate_labels
 
             hit_hard_stop = self.state.turn_in_round + 1 >= self.state.max_turns_per_round
             if turn.is_final or hit_hard_stop:
-                recommended = turn.recommended_product_ids or self.state.candidate_product_ids[:3]
+                # A forced turn can still come back with an empty shortlist — e.g. the
+                # model's own last-turn tool call used a bad filter and matched nothing.
+                # Falling back to the shortlist from *before* this turn (rather than just
+                # giving up) means a forced recommendation is never empty as long as the
+                # round ever had a shortlist at all.
+                recommended = (
+                    turn.recommended_product_labels
+                    or self.state.candidate_product_labels[:3]
+                    or previous_candidate_labels[:3]
+                )
                 forced = hit_hard_stop and not turn.is_final
                 await self._present_and_confirm(turn.message, recommended, forced=forced)
                 return
@@ -292,15 +302,15 @@ class SalesAdvisorFlow(Flow[SalesConversationState]):
             if not isinstance(result.pydantic, SalesTurnOutput):
                 last_error = (
                     "Respond ONLY with JSON matching the required schema "
-                    "(message, is_final, updated_candidate_ids, recommended_product_ids)."
+                    "(message, is_final, updated_candidate_labels, recommended_product_labels)."
                 )
             else:
                 ok, error = validate_turn(
                     result.pydantic,
                     catalog=self._catalog,
                     candidate_cap=self.state.candidate_cap,
-                    previous_candidate_ids=self.state.candidate_product_ids,
-                    rejected_product_ids=self.state.rejected_product_ids,
+                    previous_candidate_labels=self.state.candidate_product_labels,
+                    rejected_product_labels=self.state.rejected_product_labels,
                 )
                 if ok:
                     return result.pydantic
@@ -321,13 +331,13 @@ class SalesAdvisorFlow(Flow[SalesConversationState]):
         return SalesTurnOutput(
             message=fallback_message,
             is_final=False,
-            updated_candidate_ids=self.state.candidate_product_ids,
+            updated_candidate_labels=self.state.candidate_product_labels,
         )
 
     async def _present_and_confirm(
-        self, message: str, recommended_ids: list[str], forced: bool
+        self, message: str, recommended_labels: list[str], forced: bool
     ) -> None:
-        products = self._catalog.by_ids(recommended_ids)
+        products = self._catalog.by_ids(self._catalog.ids_for_labels(recommended_labels))
         lines = [message, "", "Recommended for you:"]
         for p in products:
             price = p.get("price")
@@ -346,9 +356,9 @@ class SalesAdvisorFlow(Flow[SalesConversationState]):
             self.state.final_recommendation = recommendation_text
             return
 
-        self.state.rejected_product_ids.extend(str(i) for i in recommended_ids)
+        self.state.rejected_product_labels.extend(str(i) for i in recommended_labels)
         self.state.round_summaries.append(await self._summarize_round())
-        self.state.candidate_product_ids = []
+        self.state.candidate_product_labels = []
         self.state.conversation_history = []
         self.state.turn_in_round = 0
         self.state.round_count += 1
@@ -367,19 +377,33 @@ class SalesAdvisorFlow(Flow[SalesConversationState]):
         return result.raw.strip()
 
     def _render_turn_prompt(self) -> str:
-        lines = [f"Shopper's original request: {self.state.initial_request}"]
+        turn_number = self.state.turn_in_round + 1
+        is_last_turn = turn_number >= self.state.max_turns_per_round
+
+        lines = []
+        if is_last_turn:
+            lines.append(
+                f"⚠️ THIS IS YOUR LAST ALLOWED TURN this round (turn {turn_number} of "
+                f"{self.state.max_turns_per_round}). You MUST set is_final=true and "
+                "recommend right now — asking another question is not an option, even if "
+                "you'd normally want more information. Do not run a tool query with a filter "
+                "narrow enough to risk zero results; if it does return nothing, still "
+                "recommend your best pick(s) from the current shortlist below rather than "
+                "leaving recommended_product_labels empty."
+            )
+        lines.append(f"Shopper's original request: {self.state.initial_request}")
         if self.state.round_summaries:
             lines.append("Summary of earlier rounds (do not repeat rejected picks):")
             lines.extend(f"- {s}" for s in self.state.round_summaries)
-        if self.state.rejected_product_ids:
+        if self.state.rejected_product_labels:
             lines.append(
-                "Products already rejected by the shopper (never recommend these ids again): "
-                + ", ".join(self.state.rejected_product_ids)
+                "Products already rejected by the shopper (never recommend these labels "
+                "again): " + ", ".join(self.state.rejected_product_labels)
             )
-        if self.state.candidate_product_ids:
+        if self.state.candidate_product_labels:
             lines.append(
                 "Current shortlist you must narrow further (pass as restrict_to_ids): "
-                + ", ".join(self.state.candidate_product_ids)
+                + ", ".join(self.state.candidate_product_labels)
             )
         else:
             lines.append(
@@ -390,12 +414,12 @@ class SalesAdvisorFlow(Flow[SalesConversationState]):
             for turn in self.state.conversation_history:
                 speaker = "You" if turn["role"] == "advisor" else "Shopper"
                 lines.append(f"{speaker}: {turn['content']}")
-        lines.append(
-            f"This is turn {self.state.turn_in_round + 1} of at most "
-            f"{self.state.max_turns_per_round} for this round. If you have enough "
-            "information, or this is the last allowed turn, set is_final=true and give "
-            "your best recommendation from the current shortlist."
-        )
+        if not is_last_turn:
+            lines.append(
+                f"This is turn {turn_number} of at most {self.state.max_turns_per_round} for "
+                "this round. If you already have enough information, set is_final=true and "
+                "give your recommendation now instead of asking another question."
+            )
         return "\n".join(lines)
 
 

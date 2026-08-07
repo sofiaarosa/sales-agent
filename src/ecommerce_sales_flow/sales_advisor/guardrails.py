@@ -26,46 +26,49 @@ def validate_turn(
     *,
     catalog: Catalog,
     candidate_cap: int,
-    previous_candidate_ids: list[str],
-    rejected_product_ids: list[str],
+    previous_candidate_labels: list[str],
+    rejected_product_labels: list[str],
 ) -> tuple[bool, str]:
-    valid_ids = catalog.all_ids
-    previous_set = {str(i) for i in previous_candidate_ids}
-    rejected_set = {str(i) for i in rejected_product_ids}
+    valid_labels = catalog.known_labels
+    previous_set = {str(i) for i in previous_candidate_labels}
+    rejected_set = {str(i) for i in rejected_product_labels}
 
-    touched_ids = {str(i) for i in data.updated_candidate_ids + data.recommended_product_ids}
-    unknown = touched_ids - valid_ids
+    touched_labels = {
+        str(i) for i in data.updated_candidate_labels + data.recommended_product_labels
+    }
+    unknown = touched_labels - valid_labels
     if unknown:
         return False, (
-            f"Unknown product id(s) {sorted(unknown)} — these are not valid catalog ids. "
-            "You most likely used a product NAME instead of its id. Every "
-            "product_catalog_query result line starts with 'id=<value>' — use that exact "
-            "value in updated_candidate_ids/recommended_product_ids, never the 'name=' value."
+            f"Unknown product label(s) {sorted(unknown)} — these are not labels this "
+            "conversation has ever returned from product_catalog_query. You most likely used "
+            "a product NAME, or made up a label, instead of copying the 'id=<value>' from a "
+            "tool result line. Use that exact value in updated_candidate_labels/"
+            "recommended_product_labels, never the 'name=' value."
         )
 
-    if len(data.updated_candidate_ids) > candidate_cap:
+    if len(data.updated_candidate_labels) > candidate_cap:
         return False, (
-            f"updated_candidate_ids has {len(data.updated_candidate_ids)} entries; "
+            f"updated_candidate_labels has {len(data.updated_candidate_labels)} entries; "
             f"the shortlist cap is {candidate_cap}. Narrow it further."
         )
 
-    if previous_set and not set(data.updated_candidate_ids) <= previous_set:
+    if previous_set and not set(data.updated_candidate_labels) <= previous_set:
         return False, (
-            "updated_candidate_ids must only contain ids from the previous shortlist "
+            "updated_candidate_labels must only contain labels from the previous shortlist "
             f"({sorted(previous_set)}) — the shortlist can only shrink, never grow."
         )
 
-    recommended_set = {str(i) for i in data.recommended_product_ids}
+    recommended_set = {str(i) for i in data.recommended_product_labels}
     if rejected_set and (recommended_set & rejected_set):
         return False, (
-            f"Product id(s) {sorted(recommended_set & rejected_set)} were already rejected "
+            f"Product label(s) {sorted(recommended_set & rejected_set)} were already rejected "
             "by the shopper this conversation — do not recommend them again."
         )
 
-    if data.is_final and not data.recommended_product_ids:
+    if data.is_final and not data.recommended_product_labels:
         return False, (
-            "is_final is true but recommended_product_ids is empty — include at least one "
-            "product id you are recommending."
+            "is_final is true but recommended_product_labels is empty — include at least one "
+            "product label you are recommending."
         )
 
     return True, ""
