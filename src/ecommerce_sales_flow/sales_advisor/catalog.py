@@ -7,12 +7,19 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
 ColumnType = Literal["numeric", "categorical", "text"]
+
+# Matches column families like "notes_top/0", "notes_top/1", ... so the
+# manifest can show the first few fully and collapse the (usually sparser,
+# less useful) rest into one summary line instead of repeating the pattern
+# for every index.
+_INDEXED_COLUMN_RE = re.compile(r"^(.*)/(\d+)$")
 
 # A column is "categorical" (safe for equals/in filtering) when it repeats
 # enough that distinct values are a real, browsable set rather than free text.
@@ -42,29 +49,72 @@ class Catalog(BaseModel):
     products: list[dict[str, Any]]
     columns: list[ColumnInfo]
 
-    @property
-    def all_ids(self) -> set[str]:
-        return {str(p[self.id_column]) for p in self.products}
+    # Per-conversation label registry: short, model-friendly aliases (P1,
+    # P2, ...) for the real catalog ids. Assigned lazily the first time a
+    # product is returned by a query, and stable for the rest of the
+    # conversation (same Catalog instance lives for the whole Flow run) so
+    # the same product always gets the same label across turns/rounds.
+    # Keeping this on Catalog rather than the tool means both the tool
+    # (restrict_to_ids) and the Flow (rendering the shortlist back into the
+    # prompt) share one source of truth.
+    _label_by_id: dict[str, str] = PrivateAttr(default_factory=dict)
+    _id_by_label: dict[str, str] = PrivateAttr(default_factory=dict)
+    _next_label: int = PrivateAttr(default=1)
 
     def by_ids(self, ids: list[str]) -> list[dict[str, Any]]:
         wanted = [str(i) for i in ids]
         by_id = {str(p[self.id_column]): p for p in self.products}
         return [by_id[i] for i in wanted if i in by_id]
 
-    def manifest_text(self, *, max_values_shown: int = 15) -> str:
+    def label_for_id(self, product_id: Any) -> str:
+        """Return this product's short label, assigning one if it's new."""
+        product_id = str(product_id)
+        label = self._label_by_id.get(product_id)
+        if label is None:
+            label = f"P{self._next_label}"
+            self._next_label += 1
+            self._label_by_id[product_id] = label
+            self._id_by_label[label] = product_id
+        return label
+
+    def id_for_label(self, label: str) -> str | None:
+        return self._id_by_label.get(str(label))
+
+    def ids_for_labels(self, labels: list[str]) -> list[str]:
+        """Resolve known labels to real ids, silently dropping unknown ones."""
+        return [self._id_by_label[str(l)] for l in labels if str(l) in self._id_by_label]
+
+    @property
+    def known_labels(self) -> set[str]:
+        return set(self._id_by_label)
+
+    def manifest_text(self, *, max_values_shown: int = 8, max_indices_per_family: int = 3) -> str:
+        """Describe the catalog's columns for the agent's system prompt.
+
+        Column families that share a "name/0", "name/1", ... pattern (common
+        in wide-format data like multiple accord/note slots per row) are
+        shown in full only for their first `max_indices_per_family` indices;
+        the rest collapse into one summary line. Those later indices tend to
+        be sparse and repeat the same kind of values as the earlier ones, so
+        spelling each one out just buries the columns that actually matter
+        every turn under a wall of near-duplicate text.
+        """
         lines = []
+        skipped_by_family: dict[str, list[str]] = {}
         for col in self.columns:
-            if col.type == "numeric" and col.values:
-                lines.append(f"- {col.name} (numeric, range {col.values[0]}–{col.values[1]})")
-            elif col.type == "categorical":
-                shown = col.values[:max_values_shown]
-                remaining = len(col.values) - len(shown)
-                values_text = ", ".join(shown)
-                if remaining > 0:
-                    values_text += f", and {remaining} more"
-                lines.append(f"- {col.name} (categorical: {values_text})")
-            else:
-                lines.append(f"- {col.name} (free text)")
+            match = _INDEXED_COLUMN_RE.match(col.name)
+            if match and int(match.group(2)) >= max_indices_per_family:
+                skipped_by_family.setdefault(match.group(1), []).append(col.name)
+                continue
+            lines.append(_manifest_line(col, max_values_shown))
+
+        for family in sorted(skipped_by_family):
+            members = skipped_by_family[family]
+            lines.append(
+                f"- {family}/{max_indices_per_family}.. ({len(members)} more columns, same "
+                f"kind as {family}/0 above, generally sparser — filter on these only if the "
+                "lower-numbered ones don't cover what you need)"
+            )
         return "\n".join(lines)
 
     def column_type(self, name: str) -> ColumnType | None:
@@ -100,6 +150,19 @@ class Catalog(BaseModel):
                 )
 
         return pool[: max(limit, 0)]
+
+
+def _manifest_line(col: ColumnInfo, max_values_shown: int) -> str:
+    if col.type == "numeric" and col.values:
+        return f"- {col.name} (numeric, range {col.values[0]}–{col.values[1]})"
+    if col.type == "categorical":
+        shown = col.values[:max_values_shown]
+        remaining = len(col.values) - len(shown)
+        values_text = ", ".join(shown)
+        if remaining > 0:
+            values_text += f", and {remaining} more"
+        return f"- {col.name} (categorical: {values_text})"
+    return f"- {col.name} (free text)"
 
 
 def _as_float(value: Any) -> float | None:
